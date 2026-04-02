@@ -40,7 +40,7 @@ public class Timetable {
         TreeMap<TimeOfDay, ArrayList<TrainingSession>> trainingSessions = timetable.get(dayOfWeek);
         if (trainingSessions == null) {
             return new ArrayList<>();
-        } else if (timeOfDay == null) {
+        } else if (trainingSessions.get(timeOfDay) == null) {
             return new ArrayList<>();
         }
         return trainingSessions.get(timeOfDay);

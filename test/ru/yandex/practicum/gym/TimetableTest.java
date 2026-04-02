@@ -69,7 +69,7 @@ public class TimetableTest {
         assertEquals(1, timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY
                 , new TimeOfDay(13, 0)).size());
         //Проверить, что за понедельник в 14:00 не вернулось занятий
-        assertEquals(null, timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY
+        assertEquals(new ArrayList<>(), timetable.getTrainingSessionsForDayAndTime(DayOfWeek.MONDAY
                 , new TimeOfDay(14, 0)));
     }
 
