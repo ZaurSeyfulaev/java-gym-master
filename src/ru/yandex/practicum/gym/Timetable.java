@@ -27,7 +27,7 @@ public class Timetable {
     public List<TrainingSession> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
         //как реализовать, тоже непонятно, но сложность должна быть О(1)
         TreeMap<TimeOfDay, ArrayList<TrainingSession>> trainingTreeMap = timetable.get(dayOfWeek);
-        if (trainingTreeMap == null) return null;
+        if (trainingTreeMap == null) return new ArrayList<>();
         List<TrainingSession> trainingSessions = new ArrayList<>();
         for (ArrayList<TrainingSession> trainingSessionArrayList : trainingTreeMap.values()) {
             trainingSessions.addAll(trainingSessionArrayList);
@@ -38,7 +38,11 @@ public class Timetable {
     public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
         //как реализовать, тоже непонятно, но сложность должна быть О(1)
         TreeMap<TimeOfDay, ArrayList<TrainingSession>> trainingSessions = timetable.get(dayOfWeek);
-        if (trainingSessions == null) return null;
+        if (trainingSessions == null) {
+            return new ArrayList<>();
+        } else if (timeOfDay == null) {
+            return new ArrayList<>();
+        }
         return trainingSessions.get(timeOfDay);
     }
 

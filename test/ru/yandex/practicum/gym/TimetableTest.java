@@ -2,6 +2,8 @@ package ru.yandex.practicum.gym;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TimetableTest {
@@ -18,7 +20,7 @@ public class TimetableTest {
         //Проверить, что за понедельник вернулось одно занятие
         assertEquals(1, timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY).size());
         //Проверить, что за вторник не вернулось занятий
-        assertEquals(null, timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY));
+        assertEquals(new ArrayList<>(), timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY));
     }
 
     @Test
@@ -50,7 +52,7 @@ public class TimetableTest {
         assertEquals(new TimeOfDay(20, 00), timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY)
                 .get(1).getTimeOfDay());
         // Проверить, что за вторник не вернулось занятий
-        assertEquals(null, timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY)
+        assertEquals(new ArrayList<>(), timetable.getTrainingSessionsForDay(DayOfWeek.TUESDAY)
                 , "Нет тренировок во вторник");
     }
 
